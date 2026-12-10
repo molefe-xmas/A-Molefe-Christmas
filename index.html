@@ -301,35 +301,14 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 
     <div class="form-wrap" id="rsvpFormWrap">
       <form id="rsvpForm">
-        <label for="houseName">Family group *</label>
-        <select id="houseName" required>
-          <option value="" disabled selected>Select your family group</option>
-          <option value="MTHEMBU ulundi">MTHEMBU ulundi</option>
-          <option value="MOLEFE eSikhawini">MOLEFE eSikhawini</option>
-          <option value="MOLEFE 2627C">MOLEFE 2627C</option>
-          <option value="MASUKU Pyn">MASUKU Pyn</option>
-          <option value="LUNGILE Masuku">LUNGILE Masuku</option>
-          <option value="MABASO Mkhamba">MABASO Mkhamba</option>
-          <option value="MOLEFE KwaMashu">MOLEFE KwaMashu</option>
-          <option value="MOLEFE A">MOLEFE A</option>
-          <option value="MOLEFE Da Gama">MOLEFE Da Gama</option>
-          <option value="MZINYATHI">MZINYATHI</option>
-          <option value="KUBHEKA GP">KUBHEKA GP</option>
-          <option value="MOLEFE Glenanda">MOLEFE Glenanda</option>
-          <option value="DLADLA Escourt">DLADLA Escourt</option>
-          <option value="MHLUNGU Mzinyathi">MHLUNGU Mzinyathi</option>
-          <option value="MOLEFE Witbank">MOLEFE Witbank</option>
-          <option value="MOLEFE NRB">MOLEFE NRB</option>
-          <option value="MOLEFE B">MOLEFE B</option>
-          <option value="MOLEFE Steadville">MOLEFE Steadville</option>
-          <option value="MOLEFE Blocks">MOLEFE Blocks</option>
-        </select>
+        <label for="houseName">Household name *</label>
+        <input type="text" id="houseName" required placeholder="e.g. The Molefes of Soweto">
 
-        <label for="mainCount">How many main family members are filling this in?</label>
-        <select id="mainCount"><option value="1">1 main family member</option><option value="2">2 main family members</option><option value="3">3 main family members</option></select>
+        <label for="mainCount">How many main members are filling this in?</label>
+        <select id="mainCount"><option value="1">1 main member</option><option value="2">2 main members</option><option value="3">3 main members</option></select>
         <div id="mains"></div>
 
-        <label for="extraCount">Other family members in this household</label>
+        <label for="extraCount">Other family members in your household</label>
         <select id="extraCount"></select>
         <div id="extraGuests"></div>
 
@@ -432,13 +411,13 @@ extraCount.innerHTML=Array.from({length:13},(_,i)=>`<option value="${i}">${i?i+(
 const mains=document.getElementById('mains'),mainCount=document.getElementById('mainCount');
 const pbk=(t,i)=>`<div class="guest-block pb"><h4>${t} ${i}</h4><label>Full name *</label><input type="text" class="n" required placeholder="Full name"><label>Cell number</label><input type="tel" class="p" placeholder="Cell number"><label>Email</label><input type="email" class="e" placeholder="optional"></div>`;
 function fillP(box,n,t){while(box.children.length>n)box.lastChild.remove();while(box.children.length<n)box.insertAdjacentHTML('beforeend',pbk(t,box.children.length+1))}
-fillP(mains,1,'Main family member');
-mainCount.onchange=()=>fillP(mains,+mainCount.value,'Main family member');
+fillP(mains,1,'Main member');
+mainCount.onchange=()=>fillP(mains,+mainCount.value,'Main member');
 extraCount.onchange=()=>fillP(extraGuests,+extraCount.value,'Family member');
 
 const pl=p=>p.name+(p.phone?' — '+p.phone:'')+(p.email?' — '+p.email:'');
 const list2=a=>a.map((p,i)=>`${i+1}. ${pl(p)}`).join('\n');
-const bodyOf=r=>`Family group: ${r.house}\n\nMain family member${r.mains.length>1?'s':''}:\n${list2(r.mains)}\n`+(r.family.length?`\nFamily members:\n${list2(r.family)}\n`:'')+`\nTotal in household: ${r.total}\nSubmitted: ${r.submitted}`;
+const bodyOf=r=>`Household: ${r.house}\n\nMain member${r.mains.length>1?'s':''}:\n${list2(r.mains)}\n`+(r.family.length?`\nFamily members:\n${list2(r.family)}\n`:'')+`\nTotal in household: ${r.total}\nSubmitted: ${r.submitted}`;
 const msgOf=r=>'Molefe Family Christmas RSVP\n\n'+bodyOf(r);
 const nrm=r=>r.mains?r:{...r,house:'(no household name)',mains:[r.main],family:r.extras||[]};
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
