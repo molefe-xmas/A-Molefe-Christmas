@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0a09">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Molefe Reunion">
+<meta name="theme-color" content="#0b0a09">
 <title>Molefe Christmas Reunion</title>
 <meta name="claude:search" content="Official Molefe Christmas Reunion website: a scroll-driven Christmas invitation for the family reunion, 24 to 27 December 2026. Black, gold and white with a script M monogram, falling gold snow, a countdown, the four-day programme and activities, then a black envelope that opens as you scroll. It unlocks a day-by-day programme at midnight South African time during the event. Like a digital save-the-date or Christmas invitation card.">
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=EB+Garamond:wght@400;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -228,6 +234,12 @@ h1 .sc.gold{padding:.14em .2em;margin:-.1em 0}
 .rn{margin-top:2rem;text-align:center;font-weight:600;color:#e2d9c4;line-height:1.3}
 @media(max-width:760px){.ri{grid-template-columns:1fr}.rph{max-width:420px}}
 @media(max-width:420px){.rg{grid-template-columns:1fr}}
+.remBtn{margin-top:1.2rem}
+.fin .live .remBtn{display:none}
+.notifyBtn{display:none;margin-top:1rem;white-space:normal;max-width:32ch}
+.pushOn .notifyBtn{display:inline-block}
+.gg video{width:100%;display:block;min-height:120px;background:#14110e;border-radius:3px;border:1px solid rgba(201,164,92,.35)}
+.gg video+.dl{top:.4rem;bottom:auto}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}
 </style>
 </head>
@@ -248,15 +260,18 @@ h1 .sc.gold{padding:.14em .2em;margin:-.1em 0}
   <div class="cal" id="cal"></div>
   <div class="lp" id="lp"></div>
   <small class="fn" id="fn2"></small>
+  <button type="button" class="host-link notifyBtn">Notify me when there’s an update</button>
+  <button type="button" class="host-link remBtn">Remind me about the next update</button>
 </section>
 
 <section class="gal" id="gal">
   <button class="gb" id="gb">← Back</button>
   <h2><span class="sc gold">Memories</span>from the celebration</h2>
+  <p class="gn">Downloadable photos and videos are available now. More will be added as they’re finished being edited.</p>
   <p class="gt">Tap a photo to view it, or use ↓ to save it to your phone.</p>
   <button class="rsvp-btn" id="dla">Download all</button>
   <div class="gg" id="gg"></div>
-  <p class="gn" id="gn">Photos will appear here soon, within 2 to 3 days.</p>
+  <p class="gn" id="gn">Photos and videos are being added. Check back soon.</p>
 </section>
 
 <section class="prg" id="prg">
@@ -336,6 +351,8 @@ h1 .sc.gold{padding:.14em .2em;margin:-.1em 0}
   <p>With warm wishes for the season and the year ahead.</p>
   <button class="rsvp-btn" id="rsvpOpen">RSVP Now</button>
   <div class="rdone" id="rdone"><small id="rnote">Your RSVP was sent.</small><button type="button" class="host-link" id="rsvpAgain">RSVP for another household</button></div>
+  <button type="button" class="host-link notifyBtn">Notify me when there’s an update</button>
+  <button type="button" class="host-link remBtn">Remind me when updates go live</button>
   <button class="host-link" id="hostToggle">Host · View RSVPs</button>
   <small class="fn" id="fn"></small>
 </section>
@@ -499,7 +516,7 @@ form.addEventListener('submit',e=>{
   const grab=s=>[...document.querySelectorAll(s+' .pb')].map(b=>({name:b.querySelector('.n').value.trim(),phone:b.querySelector('.p').value.trim(),email:b.querySelector('.e').value.trim()}));
   const hv=houseSel.value,house=(hv==='__other'?houseOther.value:hv).trim(),m=grab('#mains'),f=grab('#extraGuests');
   const entry={id:Date.now(),submitted:new Date().toLocaleString('en-ZA'),house,mains:m,family:f,total:m.length+f.length};
-  saveRsvp(entry);if(SHEET_URL)qSet([...qGet(),entry]);lastMsg=msgOf(entry);try{localStorage.setItem('mf-rsvp-done','1')}catch(e){}showDone();
+  saveRsvp(entry);if(SHEET_URL)qSet([...qGet(),entry]);lastMsg=msgOf(entry);try{localStorage.setItem('mf-rsvp-done','1')}catch(e){}showDone();if(window.askPush)askPush();
   form.style.display='none';success.classList.add('show');
   document.getElementById('sendEmailAfter').onclick=()=>{window.location.href=`mailto:${HOST_EMAIL}?subject=${encodeURIComponent('Molefe Family Christmas RSVP – '+house)}&body=${encodeURIComponent(lastMsg)}`};
   document.getElementById('sendWaAfter').onclick=()=>{window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(lastMsg)}`,'_blank')};
@@ -532,7 +549,7 @@ const WK={24:'Thursday',25:'Friday',26:'Saturday',27:'Sunday'};
 const pg=n=>n>27?`<i>That’s a wrap</i><b>✦</b><span>Thank you for coming</span>`:`<i>December 2026</i><b>${n}</b><span>${WK[n]}</span>`;
 const nt=()=>curM==='inv'?'Daily updates begin on 25 December (South African time).':pend?'Today’s update is ready.':curM==='fin'?'You’ve already viewed the latest update.':curD===27?'You’ve already viewed today’s update. The next one arrives at 12:00 midday.':'You’ve already viewed today’s update. The next one arrives at midnight.';
 function card(n){
-  if(n>27)return `<h3 class="sc gold">Until next time</h3><p>Thank you for celebrating with us. Photos will appear here soon, within 2 to 3 days.</p><button class="rsvp-btn" id="phb">Photos &amp; downloads</button>`;
+  if(n>27)return `<h3 class="sc gold">Until next time</h3><p>Thank you for celebrating with us. Downloadable photos and videos are available now, with no waiting. More will be added as they’re finished being edited.</p><button class="rsvp-btn" id="phb">Photos &amp; videos to download</button>`;
   if(n>curD)return `<h3 class="sc gold">You’re invited</h3><p>See you there on ${n} December.</p>`;
   const e=D[n-24];
   return `<p class="st">${n<curD?'Done ✓':'Today'}</p><ul>${e[3].map(t=>`<li>${t}</li>`).join('')}</ul>${n===25&&n===curD?'<button class="rsvp-btn" id="pgb">View program</button>':''}${e[4]?`<p class="dc">Dress code<b>${e[4]}</b></p>`:''}${n===curD?'<button type="button" class="host-link" id="rlb" style="margin-top:1.4rem">Rules of engagement</button>':''}`;
@@ -568,7 +585,7 @@ $('strip').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;sel
 sync();auto();setInterval(sync,1000);
 
 /* ========== PHOTO GALLERY: shows whatever is in the photos/ folder ========== */
-const IMG=/\.(jpe?g|png|webp|gif|avif)$/i,GK='mf-photos';let gT=0,gS='';
+const IMG=/\.(jpe?g|png|webp|gif|avif|mp4|webm|m4v|mov)$/i,GK='mf-photos';let gT=0,gS='';
 async function listPhotos(){
   const j=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;return r};
   try{return(await(await j('photos/photos.json')).json()).filter(n=>IMG.test(n))}catch(e){}
@@ -584,7 +601,7 @@ async function loadGal(force){
   if(!n||!n.length)return;
   n.sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
   const k=n.join('|');if(k===gS)return;gS=k;
-  $('gg').innerHTML=n.map(f=>{const u='photos/'+encodeURIComponent(f);return `<figure><img src="${u}" alt="" loading="lazy" onload="this.classList.add('ld')" onerror="this.parentNode.remove()"><a class="dl" href="${u}" download="${f}" aria-label="Download photo">↓</a></figure>`}).join('');
+  $('gg').innerHTML=n.map(f=>{const u='photos/'+encodeURIComponent(f),v=/\.(mp4|webm|m4v|mov)$/i.test(f),m=v?`<video src="${u}#t=0.1" controls playsinline preload="metadata" onerror="this.parentNode.remove()"></video>`:`<img src="${u}" alt="" loading="lazy" onload="this.classList.add('ld')" onerror="this.parentNode.remove()">`;return `<figure>${m}<a class="dl" href="${u}" download="${f}" aria-label="Download">↓</a></figure>`}).join('');
   $('gn').style.display='none';
 }
 document.body.insertAdjacentHTML('beforeend','<div id="lb"><img alt=""><a id="lbd" download>Download photo</a></div>');
@@ -611,6 +628,40 @@ function resetRsvpForm(){form.reset();fillP(mains,1,'Main member');fillP(extraGu
 $('rsvpAgain').onclick=()=>{resetRsvpForm();openModal()};
 addEventListener('online',()=>{if($('rdone').classList.contains('on'))refreshDone()});
 try{if(localStorage.getItem('mf-rsvp-done'))showDone()}catch(e){}
+
+/* update reminders: a calendar file with an alert for each update (no server, works offline) */
+function remindMe(btn){
+  const U=location.href.split('#')[0],now=sa().getTime();
+  const E=[[Date.UTC(2026,11,20,7),'New update: Rules of Engagement','The Rules of Engagement are now on the website.'],
+    [Date.UTC(2026,11,25,7),'Update: Christmas Day programme','The programme for 25 December is live on the website.'],
+    [Date.UTC(2026,11,26,7),'Update: 26 December programme','The programme for 26 December is live on the website.'],
+    [Date.UTC(2026,11,27,12),'Final update','The final update is live on the website. Photos and videos are ready to download, with more being added.']].filter(e=>e[0]>now);
+  if(!E.length){btn.textContent='No more updates to remind you about';return}
+  const f=t=>new Date(t-72e5).toISOString().replace(/[-:]|\.\d+/g,''),esc=t=>t.replace(/[\\;,]/g,'\\$&'),st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Molefe Christmas Reunion//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  E.forEach(e=>L.push('BEGIN:VEVENT','UID:molefe-update-'+e[0]+'@molefe-christmas-reunion','DTSTAMP:'+st,'DTSTART:'+f(e[0]),'DTEND:'+f(e[0]+18e5),'SUMMARY:'+esc(e[1]),'DESCRIPTION:'+esc(e[2]+' '+U),'URL:'+U,'BEGIN:VALARM','TRIGGER:PT0S','ACTION:DISPLAY','DESCRIPTION:'+esc(e[1]),'END:VALARM','END:VEVENT'));
+  L.push('END:VCALENDAR');
+  const a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(L.join('\r\n'));a.download='Molefe-Christmas-Reunion-updates.ics';document.body.appendChild(a);a.click();a.remove();
+  btn.textContent='Reminders ready: open the file to add them ✓';
+}
+document.querySelectorAll('.remBtn').forEach(b=>b.onclick=()=>remindMe(b));
+
+/* push notifications (OneSignal): switches on once the App ID below is filled in and the site is live over https */
+const ONESIGNAL_APP_ID='';
+(function(){
+  if(!ONESIGNAL_APP_ID||location.protocol!=='https:'||/claude/.test(location.hostname))return;
+  const base=location.pathname.replace(/[^/]*$/,'');
+  window.OneSignalDeferred=window.OneSignalDeferred||[];
+  OneSignalDeferred.push(async OS=>{await OS.init({appId:ONESIGNAL_APP_ID,serviceWorkerPath:base.slice(1)+'OneSignalSDKWorker.js',serviceWorkerParam:{scope:base}})});
+  const sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;document.head.appendChild(sc);
+  document.body.classList.add('pushOn');
+  const ios=(/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))&&!navigator.standalone;
+  window.askPush=()=>{if(ios)return;OneSignalDeferred.push(async OS=>{if(!OS.Notifications.permission)await OS.Notifications.requestPermission();if(OS.Notifications.permission)document.querySelectorAll('.notifyBtn').forEach(b=>b.textContent='You’ll be notified ✓')})};
+  document.querySelectorAll('.notifyBtn').forEach(b=>b.onclick=()=>{
+    if(ios){b.textContent='On iPhone: tap Share, then Add to Home Screen, then open the new icon and tap here again.';return}
+    OneSignalDeferred.push(async OS=>{await OS.Notifications.requestPermission();b.textContent=OS.Notifications.permission?'You’ll be notified ✓':'Notifications are blocked in your browser settings'});
+  });
+})();
 </script>
 </body>
 </html>
