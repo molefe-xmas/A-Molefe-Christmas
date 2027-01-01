@@ -8,63 +8,89 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <title>Molefe Christmas Reunion · Until 2028</title>
-<meta name="claude:search" content="Photo and video recap of the Molefe Christmas Reunion 2026 as a Polaroid-style collage in black and gold, with warm messages between the photos. Ends with a note that the family will meet again in 2028 and a link to the full 2026 website. Like a digital Christmas memory book or photo wall.">
+<meta name="claude:search" content="Interactive scrapbook recap of the Molefe Christmas Reunion 2026. A black and gold book opens on arrival and the pages turn as you scroll, revealing Polaroid-style photos and videos with warm messages. Ends with a note that the family will meet again in 2028 and a link to the full 2026 website. Like a digital memory book or photo album.">
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--bk:#0b0a09;--g:#c9a45c;--gl:#f3e0a2;--gd:#8a6a2a;--w:#faf5ea;--mut:#b5aa94;--sc:'Pinyon Script','Snell Roundhand','Apple Chancery',cursive;--sf:'Cormorant Garamond','EB Garamond',Georgia,serif;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bk);-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{background:radial-gradient(ellipse at 50% 0,#1e1810,#0b0a09 65%) fixed;color:var(--w);font:400 1.15rem/1.6 var(--sf);overflow-x:hidden;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+body{background:radial-gradient(ellipse at 50% 30%,#241c11,#0b0a09 70%) fixed;color:var(--w);font:400 1.1rem/1.5 var(--sf);overflow-x:hidden}
 #sn{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .sc{font-family:var(--sc);font-weight:400}
-.gold{background:linear-gradient(100deg,var(--gd),var(--gl) 40%,var(--g) 60%,var(--gl));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:.14em .22em;animation:sh 7s linear infinite}
+.gold{background:linear-gradient(100deg,var(--gd),var(--gl) 40%,var(--g) 60%,var(--gl));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:.12em .2em;animation:sh 7s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
-@keyframes fi{from{opacity:0;transform:scale(.9);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
-.btn{display:inline-block;color:var(--gl);text-decoration:none;font:600 1.05rem var(--sf);border:1px solid var(--g);border-radius:999px;padding:.55rem 1.5rem;background:rgba(11,10,9,.75);cursor:pointer}
-.btn:hover{background:rgba(201,164,92,.18)}
-/* top tab */
-.top{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:calc(env(safe-area-inset-top,0px) + .55rem) 4vw .6rem;background:linear-gradient(rgba(11,10,9,.94),rgba(11,10,9,0))}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{display:inline-block;color:var(--gl);text-decoration:none;font:600 1.05rem var(--sf);border:1px solid var(--g);border-radius:999px;padding:.5rem 1.4rem;background:rgba(11,10,9,.75);cursor:pointer}
+.btn:hover{background:rgba(201,164,92,.2)}
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:calc(env(safe-area-inset-top,0px) + .55rem) 4vw .6rem;pointer-events:none}
 .top b{font-weight:400;font-size:.85rem;letter-spacing:.18em;color:var(--mut);text-transform:uppercase}
-.top .btn{margin-left:auto;padding:.35rem 1.1rem;font-size:.95rem}
+.top .btn{margin-left:auto;padding:.35rem 1.1rem;font-size:.95rem;pointer-events:auto}
 .top .sm{display:none}
-@media(max-width:620px){.top b{display:none}.top .lg{display:none}.top .sm{display:inline}}
-/* hero */
-.hero{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12vh 6vw 9vh}
-.mono{position:relative;width:clamp(110px,28vw,160px);height:clamp(110px,28vw,160px);display:grid;place-items:center;margin-bottom:1.2rem}
-.mono svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.mono circle{fill:none;stroke:var(--g);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 2.6s .2s forwards ease-out}
-.mono circle+circle{stroke-width:.5;animation-delay:.8s}
-@keyframes dr{to{stroke-dashoffset:0}}
-.mono b{font:400 clamp(3.6rem,13vw,5.5rem)/1 var(--sc);padding:.2em .3em;opacity:0;animation:fi 1.6s 1s forwards,sh 7s linear infinite}
-.eye{letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;color:var(--g);opacity:0;animation:fi 1.4s 1.6s forwards}
-h1{display:flex;flex-direction:column;align-items:center;margin-top:.6rem}
-h1 .sc{font-size:clamp(4rem,17vw,8.5rem);line-height:.95;opacity:0;animation:fi 1.8s 1.8s forwards,sh 7s linear infinite}
-.cap{font:300 clamp(1.8rem,8vw,4.4rem)/1 var(--sf);letter-spacing:.2em;padding-left:.2em;margin-top:-.1em;opacity:0;animation:fi 1.8s 2.4s forwards}
-.lead{font-size:clamp(1.2rem,4vw,1.7rem);font-style:italic;color:var(--gl);margin-top:1.6rem;max-width:30ch;opacity:0;animation:fi 1.4s 3.2s forwards}
-.cue{position:absolute;bottom:3vh;left:0;right:0;text-align:center;font-size:.85rem;letter-spacing:.3em;color:var(--g);opacity:0;animation:fi 1.4s 4s forwards}
-.cue:after{content:"";display:block;width:1px;height:32px;margin:.6rem auto 0;background:linear-gradient(var(--g),transparent)}
-/* messages + polaroids */
-.msg{position:relative;z-index:1;text-align:center;padding:10vh 7vw 2vh;opacity:0;transform:translateY(24px);transition:opacity 1.1s,transform 1.1s}
-.msg.in{opacity:1;transform:none}
-.msg p{font:400 clamp(2.3rem,8.5vw,4.2rem)/1.1 var(--sc);max-width:16ch;margin:0 auto}
-.msg i{display:block;font-style:normal;color:var(--g);letter-spacing:.9em;margin-top:.8rem;padding-left:.9em}
-.board{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:2rem 1.2rem;max-width:1150px;margin:0 auto;padding:2.5rem 4vw 1rem}
-.pol{position:relative;width:calc(var(--s) * clamp(148px,43vw,250px));background:var(--w);padding:10px 10px 6px;box-shadow:0 10px 28px rgba(0,0,0,.6);cursor:pointer;opacity:0;transform:translateY(46px) rotate(calc(var(--r) * 2.5));transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
-.pol.in{opacity:1;transform:translateY(var(--y)) rotate(var(--r))}
-.pol.in:hover{transform:translateY(var(--y)) rotate(0) scale(1.04);z-index:3;transition-duration:.35s}
-.tape{position:absolute;top:-11px;left:50%;width:64px;height:22px;margin-left:-32px;background:rgba(201,164,92,.6);transform:rotate(-4deg);z-index:2}
-.ph{position:relative;background:#1a1713;min-height:90px}
-.ph img,.ph video{display:block;width:100%;height:auto;pointer-events:none}
-figcaption{font:400 clamp(1.35rem,4.4vw,1.8rem)/1.15 var(--sc);color:#3a2a0e;text-align:center;padding:.55rem .2rem .3rem}
+@media(max-width:620px){.top b,.top .lg{display:none}.top .sm{display:inline}}
+/* scroll area + stage */
+#scroll{position:relative;z-index:1}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.wrap{perspective:2600px;perspective-origin:50% 40%}
+.shift{transform-style:preserve-3d;transition:transform 1.8s cubic-bezier(.5,0,.2,1)}
+.book{--ph:min(76svh,calc(90vw/.75));--pw:calc(var(--ph)*.75);position:relative;width:var(--pw);height:var(--ph);transform-style:preserve-3d;animation:rise 1.8s .2s both cubic-bezier(.2,.7,.2,1)}
+.spread .book{--ph:min(74svh,calc(44vw/.75));width:calc(var(--pw)*2)}
+@keyframes rise{from{opacity:0;transform:translateY(60px) rotateX(16deg) scale(.8)}to{opacity:1;transform:none}}
+.shift{transform:scale(.93)}
+.spread .shift{transform:translateX(calc(var(--pw,0px)*-.5)) scale(.93)}
+.shift.open{transform:scale(1.04)}
+.spread .shift.open{transform:translateX(0) scale(1.04)}
+.book:before{content:"";position:absolute;inset:-14% -10%;background:radial-gradient(ellipse,rgba(201,164,92,.22),transparent 65%);transform:translateZ(-60px);pointer-events:none}
+.leaf{position:absolute;top:0;left:0;width:var(--pw);height:100%;transform-origin:left center;transform-style:preserve-3d}
+.spread .leaf{left:50%}
+.leaf.l0{transition:transform 1.7s cubic-bezier(.5,0,.2,1)}
+.leaf.l0.o{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#15120e radial-gradient(circle at 30% 18%,rgba(201,164,92,.09),transparent 55%);box-shadow:inset 0 0 0 1px rgba(201,164,92,.28),0 8px 26px rgba(0,0,0,.55)}
+.front{border-radius:3px 10px 10px 3px}
+.back{border-radius:10px 3px 3px 10px;transform:rotateY(180deg)}
+.front:after,.back:after{content:"";position:absolute;top:0;bottom:0;width:10%;pointer-events:none}
+.front:after{left:0;background:linear-gradient(90deg,rgba(0,0,0,.6),transparent)}
+.back:after{right:0;background:linear-gradient(270deg,rgba(0,0,0,.6),transparent)}
+.sh{position:absolute;inset:0;background:#000;opacity:calc(var(--sh,0) * .5);pointer-events:none;z-index:5}
+.leaf.fl .front,.leaf:not(.fl) .back{pointer-events:none}
+/* cover */
+.cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;cursor:pointer;background:radial-gradient(ellipse at 30% 20%,#2a2218,#0f0d0a 70%)}
+.cover:before{content:"";position:absolute;inset:4.5%;border:2px solid var(--g);border-radius:2px 8px 8px 2px;box-shadow:inset 0 0 0 5px #0f0d0a,inset 0 0 0 6px rgba(201,164,92,.5)}
+.cin{position:relative;display:flex;flex-direction:column;align-items:center;gap:.5em;font-size:calc(var(--pw)/22);padding:0 12%}
+.cin svg{width:7.2em;height:7.2em}
+.cin .ct{font-size:1.15em;letter-spacing:.2em;text-transform:uppercase;color:var(--gl)}
+.cin .cy{font:400 5em/1 var(--sc)}
+.cin .cs{font-style:italic;color:var(--mut);font-size:1.1em}
+/* pages */
+.pg{position:absolute;inset:0;display:flex;flex-direction:column;padding:8% 7% 6.5%;font-size:calc(var(--pw)/24)}
+.pg:before{content:"";position:absolute;inset:3.3%;border:1px solid rgba(201,164,92,.34);pointer-events:none}
+.hd{text-align:center;font:400 2.2em/1.05 var(--sc);margin-bottom:.25em}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:.5em}
+.cell{container-type:size;min-width:0;min-height:0;display:grid;place-items:center}
+.num{text-align:center;color:var(--g);font-size:.72em;letter-spacing:.3em;margin-top:.5em}
+.pol{position:relative;display:block;width:min(calc(100cqw - .6em),calc((100cqh - 4.2em)*var(--ar) + 1em));min-width:min(calc(100cqw - .6em),6.4em);background:var(--w);padding:.5em .5em .15em;box-shadow:0 .4em 1em rgba(0,0,0,.55);transform:rotate(var(--r));cursor:pointer;transition:transform .3s}
+.pol:hover{transform:rotate(0) scale(1.04)}
+.tape{position:absolute;top:-.75em;left:50%;width:4em;height:1.4em;margin-left:-2em;background:rgba(201,164,92,.68);transform:rotate(-4deg);z-index:2}
+.ph{position:relative;background:#1a1713;line-height:0;aspect-ratio:var(--ar);max-height:calc(100cqh - 4.2em);overflow:hidden}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+figcaption{font:400 1.08em/1.1 var(--sc);color:#3a2a0e;text-align:center;padding:.4em .1em .25em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pl{position:absolute;inset:0;display:grid;place-items:center}
-.pl b{width:3.2rem;height:3.2rem;border-radius:50%;background:rgba(11,10,9,.62);border:1px solid var(--gl);color:var(--gl);display:grid;place-items:center;font-size:1.1rem;padding-left:.2rem}
-/* ending */
-.end{position:relative;z-index:1;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1.1rem;padding:14vh 6vw 10vh}
-.end .big{font-size:clamp(3.8rem,15vw,8.2rem);line-height:1}
-.end .yr{font:300 clamp(2.4rem,11vw,5.6rem)/1 var(--sf);letter-spacing:.22em;padding-left:.22em}
-.end p{color:var(--mut);font-style:italic;max-width:32ch}
-.end .row{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.4rem}
-.end .btn.main{background:var(--g);color:#1a1713;font-size:1.15rem;padding:.7rem 1.8rem}
+.pl b{width:2.8em;height:2.8em;border-radius:50%;background:rgba(11,10,9,.62);border:1px solid var(--gl);color:var(--gl);display:grid;place-items:center;font-size:1em;padding-left:.15em;line-height:1}
+/* title, filler, end */
+.mid{justify-content:center;align-items:center;text-align:center;gap:.7em}
+.mid .eye{letter-spacing:.2em;text-transform:uppercase;font-size:.8em;color:var(--g)}
+.mid h2{font:400 3.6em/1.05 var(--sc);padding:.05em .1em}
+.mid .lead{font-style:italic;color:var(--gl);font-size:1.15em;max-width:18em}
+.mid .hint{color:var(--mut);font-size:.8em;letter-spacing:.2em;margin-top:1em}
+.endp .big{font:400 4em/1 var(--sc)}
+.endp .yr{font:300 2.6em/1 var(--sf);letter-spacing:.2em;padding-left:.2em}
+.endp .th{color:var(--mut);font-style:italic;font-size:1em;max-width:19em}
+.endp .btn{font-size:.9em;padding:.4em 1.1em}
+.endp .btn.main{background:var(--g);color:#1a1713}
+/* overlay text on the stage */
+.ovl{position:absolute;left:0;right:0;text-align:center;pointer-events:none;transition:opacity 1s}
+.ovl.top1{top:calc(env(safe-area-inset-top,0px) + 4.2rem);letter-spacing:.22em;text-transform:uppercase;font-size:.85rem;color:var(--g)}
+.ovl.bot{bottom:calc(env(safe-area-inset-bottom,0px) + 1.6rem);color:var(--gl);font-style:italic;font-size:1.1rem;animation:fi 1.4s 2s both}
+.ovl.gone{opacity:0}
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:60;background:rgba(5,5,4,.96);display:none;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;padding:calc(env(safe-area-inset-top,0px) + 3.4rem) 3vw calc(env(safe-area-inset-bottom,0px) + 1rem)}
 #lb.o{display:flex}
@@ -81,27 +107,13 @@ figcaption{font:400 clamp(1.35rem,4.4vw,1.8rem)/1.15 var(--sc);color:#3a2a0e;tex
 <body>
 <canvas id="sn"></canvas>
 <div class="top"><b>Molefe Christmas Reunion</b><a class="btn" href="2026.html"><span class="lg">View everything that happened in 2026</span><span class="sm">2026 in full</span></a></div>
-
-<section class="hero">
-  <div class="mono"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" pathLength="1"/><circle cx="100" cy="100" r="88" pathLength="1"/></svg><b class="gold">M</b></div>
-  <p class="eye">The Molefe Christmas Reunion · 2026</p>
-  <h1><span class="sc gold">A Christmas</span><span class="cap">TO REMEMBER</span></h1>
-  <p class="lead">Four days of family, food and love. Here’s a look back.</p>
-  <div class="cue">SCROLL</div>
-</section>
-
-<main id="collage"></main>
-
-<section class="end">
-  <p class="sc gold big">We will meet again</p>
-  <p class="yr">IN 2028</p>
-  <p>Thank you for making 2026 unforgettable. Until then, keep the family close.</p>
-  <div class="row">
-    <a class="btn main" href="2026.html">View everything that happened in 2026</a>
-    <button type="button" class="btn" id="dall">Download all photos &amp; videos</button>
+<div id="scroll">
+  <div class="stage">
+    <p class="ovl top1" id="o1">The Molefe Christmas Reunion · 2026</p>
+    <div class="wrap"><div class="shift" id="shift"><div class="book" id="book"></div></div></div>
+    <p class="ovl bot" id="o2">Tap the book to open</p>
   </div>
-</section>
-
+</div>
 <div id="lb">
   <button class="x" id="lx" aria-label="Close">×</button>
   <button class="nav p" id="lp" aria-label="Previous">‹</button>
@@ -114,29 +126,76 @@ figcaption{font:400 clamp(1.35rem,4.4vw,1.8rem)/1.15 var(--sc);color:#3a2a0e;tex
 const $=id=>document.getElementById(id),PV=window.__PV||null;
 const mu=n=>PV?PV[n]:'photos/'+encodeURIComponent(n);
 const isV=n=>/\.(mp4|webm|m4v|mov)$/i.test(n),isM=n=>/\.(jpe?g|png|webp|gif|avif|mp4|webm|m4v|mov)$/i.test(n),isP=n=>/-poster\.(jpe?g|png|webp)$/i.test(n),base=n=>n.replace(/\.[^.]+$/,'');
-
-/* the story: each part has a message, then its polaroids [file, caption] */
-const S=[{"msg":"Four days. One family.","items":[["147588.jpg","All together"],["147738.jpg","Family first"],["147769.jpg","Dressed to impress"],["147790.jpg","Little reindeer"],["147766.jpg","Antlers on"],["147582.jpg","Looking lovely"],["147552.jpg","Green and white"],["147720.mp4","Selfie time"]]},{"msg":"Long tables, warm food and good company.","items":[["147522.jpg","Under the tent"],["147510.jpg","Round the table"],["147787.mp4","Setting the scene"],["147504.jpg","Santa joined lunch"],["147735.jpg","Cheers!"],["147534.jpg","Laughing together"],["147528.jpg","Deep in conversation"],["147784.mp4","The feast is ready"],["147797.jpg","Lunch is served"],["147798.jpg","Seconds, please"],["147775.mp4","Round the table"]]},{"msg":"Gifts, giggles and a whole lot of love.","items":[["147557.jpg","Gift time"],["147495.jpg","A gift for you"],["147493.jpg","Pass it on"],["147537.jpg","Surprise!"],["147531.jpg","Antlers and gifts"],["147513.jpg","Green bow, big smile"],["147482.jpg","Thumbs up!"],["147476.jpg","Gift giving"],["147470.jpg","Merry Christmas to you"]]},{"msg":"And the music kept us moving.","items":[["147496.jpg","On the decks"],["147497.mp4","Golden hour beats"],["147542.jpg","Golden hour"],["147525.jpg","Keeping the beat"],["147763.jpg","Good vibes"],["147732.jpg","Antlers on"],["147760.jpg","Settling in"],["147772.jpg","Smiles all round"],["147494.jpg","Front row"],["147778.mp4","Welcome in"]]},{"msg":"Dressed in green, burgundy and white.","items":[["IMG-20261225-WA0156.jpg","Looking lovely"],["IMG-20261225-WA0158.jpg","Welcome"],["IMG-20261225-WA0159.jpg","Smiles for days"],["IMG-20261225-WA0171.jpg","Dressed to impress"],["IMG-20261225-WA0172.jpg","Pose!"],["IMG-20261225-WA0173.jpg","Family love"],["IMG-20261225-WA0174.jpg","Good company"],["IMG-20261225-WA0175.jpg","Picture perfect"],["IMG-20261225-WA0177.jpg","Together"],["IMG-20261225-WA0178.jpg","Squad goals"],["IMG-20261225-WA0179.jpg","Looking lovely"],["IMG-20261225-WA0182.jpg","Green, burgundy and white"]]},{"msg":"Joy looks good on us.","items":[["IMG-20261225-WA0183.jpg","Smiles for days"],["IMG-20261226-WA0000.jpg","Dressed to impress"],["IMG-20261227-WA0017.jpg","Selfie moment"],["IMG-20261228-WA0002.jpg","Family love"],["IMG-20261228-WA0003.jpg","Good company"],["IMG-20261230-WA0067.jpg","Picture perfect"],["IMG-20261230-WA0079.jpg","Together"],["IMG-20261230-WA0082.jpg","Squad goals"],["IMG-20261230-WA0098.jpg","Looking lovely"],["IMG-20261230-WA0099.jpg","Green, burgundy and white"],["IMG-20261230-WA0100.jpg","Smiles for days"],["IMG-20261230-WA0101.jpg","Dressed to impress"]]},{"msg":"Little moments, big memories.","items":[["IMG-20261230-WA0102.jpg","Pose!"],["IMG-20261230-WA0103.jpg","Family love"],["IMG-20261230-WA0104.jpg","Good company"],["IMG-20261230-WA0105.jpg","Picture perfect"],["IMG-20261230-WA0106.jpg","Together"],["IMG-20261230-WA0108.jpg","Squad goals"],["IMG-20261230-WA0110.jpg","Looking lovely"],["IMG-20261230-WA0111.jpg","Green, burgundy and white"],["IMG-20261230-WA0112.jpg","Smiles for days"],["IMG-20261230-WA0113.jpg","Dressed to impress"],["IMG-20261230-WA0114.jpg","Pose!"],["IMG-20261230-WA0115.jpg","Family love"]]},{"msg":"Family is the greatest gift.","items":[["IMG-20261230-WA0116.jpg","Good company"],["IMG-20261230-WA0117.jpg","Picture perfect"],["IMG-20261230-WA0119.jpg","Together"],["IMG-20261230-WA0121.jpg","Squad goals"],["IMG-20261230-WA0122.jpg","Looking lovely"],["IMG-20261230-WA0123.jpg","Green, burgundy and white"],["IMG-20261230-WA0124.jpg","Smiles for days"],["IMG-20261230-WA0125.jpg","Dressed to impress"],["IMG-20261230-WA0127.jpg","Pose!"],["IMG-20261230-WA0131.jpg","Family love"],["IMG-20261230-WA0134.jpg","Good company"],["IMG-20261230-WA0135.jpg","Selfie time"]]},{"msg":"Every smile tells a story.","items":[["IMG-20261230-WA0136.jpg","Together"],["IMG-20261230-WA0137.jpg","Selfie time"],["IMG-20261230-WA0138.jpg","Looking lovely"],["IMG-20261230-WA0139.jpg","Selfie time"],["IMG-20261230-WA0140.jpg","Smiles for days"],["IMG-20261230-WA0141.jpg","Dressed to impress"],["IMG-20261230-WA0142.jpg","Pose!"],["IMG-20261230-WA0143.jpg","Family love"]]},{"msg":"All of us, around the table.","items":[["IMG-20261226-WA0019.jpg","All of us"],["IMG-20261226-WA0027.jpg","The whole family"],["IMG-20261230-WA0043.jpg","Set for lunch"],["IMG-20261230-WA0049.jpg","Lunch time"],["IMG-20261230-WA0080.jpg","Good food, good people"],["IMG-20261230-WA0081.jpg","Taking it all in"],["IMG-20261230-WA0096.jpg","Relaxing"],["IMG-20261230-WA0107.jpg","Sweet moments"],["IMG-20261230-WA0109.jpg","Set for lunch"],["IMG-20261230-WA0118.jpg","Around the table"],["IMG-20261230-WA0120.jpg","Cheers!"],["IMG-20261230-WA0126.jpg","Lunch time"]]},{"msg":"Together is our favourite place.","items":[["IMG-20261230-WA0128.jpg","Good food, good people"],["IMG-20261230-WA0129.jpg","Taking it all in"],["IMG-20261230-WA0130.jpg","Relaxing"],["IMG-20261230-WA0132.jpg","Sweet moments"],["IMG-20261230-WA0133.jpg","Set for lunch"],["IMG-20261230-WA0000.jpg","Spinning the vibes"],["IMG-20261230-WA0016.jpg","On the decks"],["IMG-20261230-WA0011.jpg","Pool time"]]},{"msg":"More gifts, more giggles.","items":[["IMG-20261230-WA0001.jpg","Gift time"],["IMG-20261230-WA0002.jpg","Surprise!"],["IMG-20261230-WA0003.jpg","Pass it on"],["IMG-20261230-WA0004.jpg","Merry Christmas!"],["IMG-20261230-WA0005.jpg","Something for everyone"],["IMG-20261230-WA0006.jpg","Unwrapping joy"],["IMG-20261230-WA0007.jpg","Gift giving"],["IMG-20261230-WA0008.jpg","Cheers and claps"],["IMG-20261230-WA0009.jpg","Open it!"],["IMG-20261230-WA0010.jpg","A gift for you"],["IMG-20261230-WA0012.jpg","Gift time"],["IMG-20261230-WA0013.jpg","Surprise!"]]},{"msg":"More memories, more love.","items":[["IMG-20261230-WA0014.jpg","Pass it on"],["IMG-20261230-WA0015.jpg","Merry Christmas!"],["IMG-20261230-WA0017.jpg","Something for everyone"],["IMG-20261230-WA0018.jpg","Unwrapping joy"],["IMG-20261230-WA0019.jpg","Gift giving"],["IMG-20261230-WA0020.jpg","Cheers and claps"],["IMG-20261230-WA0021.jpg","Open it!"],["IMG-20261230-WA0022.jpg","A gift for you"],["IMG-20261230-WA0023.jpg","Gift time"],["IMG-20261230-WA0024.jpg","Surprise!"],["IMG-20261230-WA0025.jpg","Pass it on"],["IMG-20261230-WA0026.jpg","Merry Christmas!"]]},{"msg":"Moments we didn’t want to end.","items":[["IMG-20261230-WA0027.jpg","Something for everyone"],["IMG-20261230-WA0028.jpg","Unwrapping joy"],["IMG-20261230-WA0029.jpg","Gift giving"],["IMG-20261230-WA0030.jpg","Cheers and claps"],["IMG-20261230-WA0031.jpg","Open it!"],["IMG-20261230-WA0032.jpg","A gift for you"],["IMG-20261230-WA0033.jpg","Gift time"],["IMG-20261230-WA0035.jpg","Surprise!"],["IMG-20261230-WA0037.jpg","Pass it on"],["IMG-20261230-WA0039.jpg","Merry Christmas!"],["IMG-20261230-WA0040.jpg","Something for everyone"],["IMG-20261230-WA0041.jpg","Unwrapping joy"]]},{"msg":"Laughter fills a family home.","items":[["IMG-20261230-WA0044.jpg","Gift giving"],["IMG-20261230-WA0046.jpg","Cheers and claps"],["IMG-20261230-WA0050.jpg","Open it!"],["IMG-20261230-WA0060.jpg","A gift for you"]]}];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const S=[{"msg":"Four days. One family.","items":[["147588.jpg","All together",1280,960],["147738.jpg","Family first",1200,1600],["147769.jpg","Dressed to impress",1200,1600],["147790.jpg","Little reindeer",1200,1600],["147766.jpg","Antlers on",1200,1600],["147582.jpg","Looking lovely",1280,960],["147552.jpg","Green and white",1200,1600],["147720.mp4","Selfie time",360,646]]},{"msg":"Long tables, warm food and good company.","items":[["147522.jpg","Under the tent",1600,1200],["147510.jpg","Round the table",1600,1200],["147787.mp4","Setting the scene",360,646],["147504.jpg","Santa joined lunch",1600,1200],["147735.jpg","Cheers!",1200,1600],["147534.jpg","Laughing together",1600,1200],["147528.jpg","Deep in conversation",1600,1200],["147784.mp4","The feast is ready",360,646],["147797.jpg","Lunch is served",960,1280],["147798.jpg","Seconds, please",1194,1280],["147775.mp4","Round the table",360,646]]},{"msg":"Gifts, giggles and a whole lot of love.","items":[["147557.jpg","Gift time",1600,1200],["147495.jpg","A gift for you",1600,1200],["147493.jpg","Pass it on",1600,1200],["147537.jpg","Surprise!",1600,1200],["147531.jpg","Antlers and gifts",1600,1200],["147513.jpg","Green bow, big smile",1600,1200],["147482.jpg","Thumbs up!",1600,1200],["147476.jpg","Gift giving",1600,1200],["147470.jpg","Merry Christmas to you",1600,1200]]},{"msg":"And the music kept us moving.","items":[["147496.jpg","On the decks",1600,1200],["147497.mp4","Golden hour beats",360,640],["147542.jpg","Golden hour",1200,1600],["147525.jpg","Keeping the beat",1200,1600],["147763.jpg","Good vibes",1200,1600],["147732.jpg","Antlers on",1600,1200],["147760.jpg","Settling in",1600,1200],["147772.jpg","Smiles all round",1600,1200],["147494.jpg","Front row",1600,1200],["147778.mp4","Welcome in",360,646]]},{"msg":"Dressed in green, burgundy and white.","items":[["IMG-20261225-WA0156.jpg","Looking lovely",1200,1600],["IMG-20261225-WA0158.jpg","Welcome",1200,1600],["IMG-20261225-WA0159.jpg","Smiles for days",1200,1600],["IMG-20261225-WA0171.jpg","Dressed to impress",1200,1600],["IMG-20261225-WA0172.jpg","Pose!",1200,1600],["IMG-20261225-WA0173.jpg","Family love",1200,1600],["IMG-20261225-WA0174.jpg","Good company",1200,1600],["IMG-20261225-WA0175.jpg","Picture perfect",1200,1600],["IMG-20261225-WA0177.jpg","Together",1200,1600],["IMG-20261225-WA0178.jpg","Squad goals",1200,1600],["IMG-20261225-WA0179.jpg","Looking lovely",1200,1600],["IMG-20261225-WA0182.jpg","Green, burgundy and white",1200,1600]]},{"msg":"Joy looks good on us.","items":[["IMG-20261225-WA0183.jpg","Smiles for days",1200,1600],["IMG-20261226-WA0000.jpg","Dressed to impress",1280,960],["IMG-20261227-WA0017.jpg","Selfie moment",960,1280],["IMG-20261228-WA0002.jpg","Family love",1200,1600],["IMG-20261228-WA0003.jpg","Good company",1200,1600],["IMG-20261230-WA0067.jpg","Picture perfect",1280,960],["IMG-20261230-WA0079.jpg","Together",1200,1600],["IMG-20261230-WA0082.jpg","Squad goals",1200,1600],["IMG-20261230-WA0098.jpg","Looking lovely",1280,720],["IMG-20261230-WA0099.jpg","Green, burgundy and white",720,1280],["IMG-20261230-WA0100.jpg","Smiles for days",720,1280],["IMG-20261230-WA0101.jpg","Dressed to impress",720,1280]]},{"msg":"Little moments, big memories.","items":[["IMG-20261230-WA0102.jpg","Pose!",720,1280],["IMG-20261230-WA0103.jpg","Family love",720,1280],["IMG-20261230-WA0104.jpg","Good company",720,1280],["IMG-20261230-WA0105.jpg","Picture perfect",720,1280],["IMG-20261230-WA0106.jpg","Together",720,1280],["IMG-20261230-WA0108.jpg","Squad goals",720,1280],["IMG-20261230-WA0110.jpg","Looking lovely",720,1280],["IMG-20261230-WA0111.jpg","Green, burgundy and white",720,1280],["IMG-20261230-WA0112.jpg","Smiles for days",1280,720],["IMG-20261230-WA0113.jpg","Dressed to impress",720,1280],["IMG-20261230-WA0114.jpg","Pose!",720,1280],["IMG-20261230-WA0115.jpg","Family love",1280,720]]},{"msg":"Family is the greatest gift.","items":[["IMG-20261230-WA0116.jpg","Good company",720,1280],["IMG-20261230-WA0117.jpg","Picture perfect",1280,720],["IMG-20261230-WA0119.jpg","Together",1280,720],["IMG-20261230-WA0121.jpg","Squad goals",1280,720],["IMG-20261230-WA0122.jpg","Looking lovely",720,1280],["IMG-20261230-WA0123.jpg","Green, burgundy and white",1280,720],["IMG-20261230-WA0124.jpg","Smiles for days",720,1280],["IMG-20261230-WA0125.jpg","Dressed to impress",720,1280],["IMG-20261230-WA0127.jpg","Pose!",1280,720],["IMG-20261230-WA0131.jpg","Family love",720,1280],["IMG-20261230-WA0134.jpg","Good company",720,1280],["IMG-20261230-WA0135.jpg","Selfie time",1280,720]]},{"msg":"Every smile tells a story.","items":[["IMG-20261230-WA0136.jpg","Together",720,1280],["IMG-20261230-WA0137.jpg","Selfie time",1280,720],["IMG-20261230-WA0138.jpg","Looking lovely",720,1280],["IMG-20261230-WA0139.jpg","Selfie time",1280,720],["IMG-20261230-WA0140.jpg","Smiles for days",720,1280],["IMG-20261230-WA0141.jpg","Dressed to impress",720,1280],["IMG-20261230-WA0142.jpg","Pose!",720,1280],["IMG-20261230-WA0143.jpg","Family love",720,1280]]},{"msg":"All of us, around the table.","items":[["IMG-20261226-WA0019.jpg","All of us",1600,1200],["IMG-20261226-WA0027.jpg","The whole family",1600,1200],["IMG-20261230-WA0043.jpg","Set for lunch",1600,1200],["IMG-20261230-WA0049.jpg","Lunch time",1600,1200],["IMG-20261230-WA0080.jpg","Good food, good people",1200,1600],["IMG-20261230-WA0081.jpg","Taking it all in",1200,1600],["IMG-20261230-WA0096.jpg","Relaxing",720,1280],["IMG-20261230-WA0107.jpg","Sweet moments",1280,720],["IMG-20261230-WA0109.jpg","Set for lunch",1280,720],["IMG-20261230-WA0118.jpg","Around the table",1280,720],["IMG-20261230-WA0120.jpg","Cheers!",720,1280],["IMG-20261230-WA0126.jpg","Lunch time",1280,719]]},{"msg":"Together is our favourite place.","items":[["IMG-20261230-WA0128.jpg","Good food, good people",1280,720],["IMG-20261230-WA0129.jpg","Taking it all in",1280,720],["IMG-20261230-WA0130.jpg","Relaxing",1280,720],["IMG-20261230-WA0132.jpg","Sweet moments",720,1280],["IMG-20261230-WA0133.jpg","Set for lunch",1280,720],["IMG-20261230-WA0000.jpg","Spinning the vibes",1600,1200],["IMG-20261230-WA0016.jpg","On the decks",1200,1600],["IMG-20261230-WA0011.jpg","Pool time",1600,1200]]},{"msg":"More gifts, more giggles.","items":[["IMG-20261230-WA0001.jpg","Gift time",1600,1200],["IMG-20261230-WA0002.jpg","Surprise!",1600,1200],["IMG-20261230-WA0003.jpg","Pass it on",1600,1200],["IMG-20261230-WA0004.jpg","Merry Christmas!",1600,1200],["IMG-20261230-WA0005.jpg","Something for everyone",1600,1200],["IMG-20261230-WA0006.jpg","Unwrapping joy",1600,1200],["IMG-20261230-WA0007.jpg","Gift giving",1600,1200],["IMG-20261230-WA0008.jpg","Cheers and claps",1600,1200],["IMG-20261230-WA0009.jpg","Open it!",1600,1200],["IMG-20261230-WA0010.jpg","A gift for you",1600,1200],["IMG-20261230-WA0012.jpg","Gift time",1600,1200],["IMG-20261230-WA0013.jpg","Surprise!",1600,1200]]},{"msg":"More memories, more love.","items":[["IMG-20261230-WA0014.jpg","Pass it on",1600,1200],["IMG-20261230-WA0015.jpg","Merry Christmas!",1600,1200],["IMG-20261230-WA0017.jpg","Something for everyone",1600,1200],["IMG-20261230-WA0018.jpg","Unwrapping joy",1600,1200],["IMG-20261230-WA0019.jpg","Gift giving",1600,1200],["IMG-20261230-WA0020.jpg","Cheers and claps",1600,1200],["IMG-20261230-WA0021.jpg","Open it!",1600,1200],["IMG-20261230-WA0022.jpg","A gift for you",1600,1200],["IMG-20261230-WA0023.jpg","Gift time",1600,1200],["IMG-20261230-WA0024.jpg","Surprise!",1600,1200],["IMG-20261230-WA0025.jpg","Pass it on",1600,1200],["IMG-20261230-WA0026.jpg","Merry Christmas!",1600,1200]]},{"msg":"Moments we didn’t want to end.","items":[["IMG-20261230-WA0027.jpg","Something for everyone",1600,1200],["IMG-20261230-WA0028.jpg","Unwrapping joy",1600,1200],["IMG-20261230-WA0029.jpg","Gift giving",1600,1200],["IMG-20261230-WA0030.jpg","Cheers and claps",1600,1200],["IMG-20261230-WA0031.jpg","Open it!",1600,1200],["IMG-20261230-WA0032.jpg","A gift for you",1600,1200],["IMG-20261230-WA0033.jpg","Gift time",1600,1200],["IMG-20261230-WA0035.jpg","Surprise!",1600,1200],["IMG-20261230-WA0037.jpg","Pass it on",1600,1200],["IMG-20261230-WA0039.jpg","Merry Christmas!",1600,1200],["IMG-20261230-WA0040.jpg","Something for everyone",1600,1200],["IMG-20261230-WA0041.jpg","Unwrapping joy",1600,1200]]},{"msg":"Laughter fills a family home.","items":[["IMG-20261230-WA0044.jpg","Gift giving",1600,1200],["IMG-20261230-WA0046.jpg","Cheers and claps",1600,1200],["IMG-20261230-WA0050.jpg","Open it!",1600,1200],["IMG-20261230-WA0060.jpg","A gift for you",1600,1200]]}];
 const GEN=['Together','Good times','Joy','Cherished','Smiles','Family'];
-const ALL=[];let n=0;
-function pol(f,cap){
-  const i=n++,v=isV(f),r=((i*37)%11-5)*.9,y=((i*53)%5)*6-8,s=[1,.9,1.08][i%3];ALL.push({f,cap,v});
-  const pu=mu(base(f)+'-poster.jpg');
-  const m=v?(PV?`<img src="${pu}" alt="${cap}">`:`<video muted playsinline preload="metadata" poster="${pu}" src="${mu(f)}#t=0.5"></video>`)+'<span class="pl"><b>▶</b></span>':`<img loading="lazy" decoding="async" src="${mu(f)}" alt="${cap}">`;
-  return `<figure class="pol" style="--r:${r}deg;--y:${y}px;--s:${s}" data-i="${ALL.length-1}"><i class="tape"></i><div class="ph">${m}</div><figcaption>${cap}</figcaption></figure>`;
-}
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-function addPart(p){
-  const w=document.createElement('div');
-  w.innerHTML=`<div class="msg"><p class="sc gold">${p.msg}</p><i>✦ ✦ ✦</i></div><div class="board">${p.items.map(x=>pol(x[0],x[1])).join('')}</div>`;
-  const b=w.querySelector('.board');
-  b.addEventListener('error',e=>{const f=e.target.closest&&e.target.closest('.pol');if(f)f.remove()},true);
-  $('collage').append(...w.children);
-  $('collage').querySelectorAll('.msg:not(.o),.pol:not(.o)').forEach(el=>{el.classList.add('o');io.observe(el)});
-}
-S.forEach(addPart);
+const ALL=[];let parts=S.slice();
 
-/* any extra photos or videos you add to the photos folder appear at the end automatically */
+/* ---- pages ---- */
+const PAT=[4,3,4,3,4,3],G={1:["'a'"],2:["'a .'","'. b'"],3:["'a a'","'b c'"],4:["'a b'","'c d'"],5:["'a b'","'c c'","'d e'"],6:["'a b'","'c d'","'e f'"]};
+function pol(it){
+  const [f,cap,w,h]=it,v=isV(f),i=ALL.push({f,cap,v})-1,r=((i*37)%11-5)*.8;
+  const src=v?mu(base(f)+'-poster.jpg'):mu(f),ph="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}'/>`);
+  return `<figure class="pol" data-i="${i}" style="--r:${r}deg;--ar:${(w/h).toFixed(4)}"><i class="tape"></i><div class="ph"><img src="${ph}" data-src="${src}" width="${w}" height="${h}" alt="${cap}">${v?'<span class="pl"><b>▶</b></span>':''}</div><figcaption>${cap}</figcaption></figure>`;
+}
+function makePages(){
+  const pages=[];let pi=0;
+  for(const p of parts){
+    const items=p.items.slice();let first=true;
+    while(items.length){let n=PAT[pi++%PAT.length];if(items.length-n===1&&n>2)n--;n=Math.min(n,items.length,6);pages.push({msg:first?p.msg:'',items:items.splice(0,n)});first=false}
+  }
+  return pages;
+}
+const pageHTML=(p,no)=>`<div class="pg">${p.msg?`<div class="hd sc gold">${p.msg}</div>`:''}<div class="grid" style="grid-template-areas:${G[p.items.length].join(' ')};grid-template-rows:repeat(${G[p.items.length].length},1fr)">${p.items.map((it,j)=>`<div class="cell" style="grid-area:${'abcdef'[j]}">${pol(it)}</div>`).join('')}</div><div class="num">✦ ${no} ✦</div></div>`;
+const COVER=`<div class="cover" id="cover"><div class="cin"><svg viewBox="0 0 200 200"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a6a2a"/><stop offset=".5" stop-color="#f3e0a2"/><stop offset="1" stop-color="#c9a45c"/></linearGradient></defs><circle cx="100" cy="100" r="96" fill="none" stroke="url(#gg)" stroke-width="1.6"/><circle cx="100" cy="100" r="88" fill="none" stroke="url(#gg)" stroke-width=".6"/><text x="100" y="132" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="104" fill="url(#gg)">M</text></svg><p class="ct">Molefe Christmas Reunion</p><p class="cy sc gold">2026</p><p class="cs">A Christmas to remember</p></div></div>`;
+const TITLE=`<div class="pg mid"><p class="eye">The Molefe Christmas Reunion · 2026</p><h2 class="sc gold">A Christmas to remember</h2><p class="lead">Four days of family, food and love. Here’s a look back.</p><p class="hint">SCROLL TO TURN THE PAGE</p></div>`;
+const FILLER=`<div class="pg mid"><h2 class="sc gold" style="font-size:3em">Memories we’ll carry</h2><p class="lead">until we meet again.</p></div>`;
+const ENDP=`<div class="pg mid endp"><p class="big sc gold">We will meet again</p><p class="yr">IN 2028</p><p class="th">Thank you for making 2026 unforgettable. Until then, keep the family close.</p><a class="btn main" href="${PV?'#':'2026.html'}">View everything that happened in 2026</a><button type="button" class="btn" id="dall">Download all photos &amp; videos</button></div>`;
+
+/* ---- the book ---- */
+let leaves=[],opened=false,cur=0,tgt=0,FL=500,lastH=-9,spread=false;
+function build(){
+  spread=matchMedia('(min-width:900px) and (min-aspect-ratio:11/10)').matches;document.body.classList.toggle('spread',spread);
+  ALL.length=0;const pages=makePages().map((p,i)=>pageHTML(p,i+1));let L;
+  if(spread){if(pages.length%2)pages.push(FILLER);const seq=[...pages,ENDP];L=[[COVER,TITLE]];for(let i=0;i<seq.length;i+=2)L.push([seq[i],seq[i+1]||'']);}
+  else L=[[COVER,''],[TITLE,''],...pages.map(h=>[h,'']),[ENDP,'']];
+  $('book').innerHTML=L.map((f,k)=>`<div class="leaf${k?'':' l0'+(opened?' o':'')}"><div class="face front">${f[0]}<i class="sh"></i></div><div class="face back">${f[1]}<i class="sh"></i></div></div>`).join('');
+  leaves=[...$('book').children];
+  FL=innerHeight*(spread?.7:.55);
+  $('scroll').style.height=((leaves.length-2)*FL+innerHeight)+'px';
+  if(opened&&leaves[0])leaves[0].style.zIndex=0;else if(leaves[0])leaves[0].style.zIndex=3000;
+  lastH=-9;tgt=scrollY/FL;
+  $('cover').onclick=open;
+}
+function open(){
+  if(opened)return;opened=true;
+  $('shift').classList.add('open');leaves[0].classList.add('o');
+  setTimeout(()=>{if(leaves[0])leaves[0].style.zIndex=0},800);
+  $('o1').classList.add('gone');$('o2').classList.add('gone');
+  setTimeout(()=>{$('o2').textContent='Scroll to turn the pages';$('o2').classList.remove('gone');$('o2').style.animation='none'},2200);
+}
+function hyd(c){
+  leaves.forEach((el,k)=>{if(k>=c-2&&k<=c+3)el.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')})});
+}
+function loop(){
+  cur+=(tgt-cur)*.16;if(Math.abs(tgt-cur)<.0005)cur=tgt;
+  const n=leaves.length;
+  for(let k=1;k<n;k++){
+    const el=leaves[k];let a=0;if(k<n-1)a=-180*ease(clamp(cur-(k-1),0,1));
+    el.style.transform=a?`rotateY(${a}deg)`:'';
+    el.classList.toggle('fl',a<=-90);
+    el.style.zIndex=a===0?1000-k:a===-180?k:2000;
+    el.style.setProperty('--sh',Math.sin(-a*Math.PI/180).toFixed(3));
+  }
+  const c=Math.floor(cur)+1;if(c!==lastH){lastH=c;hyd(c)}
+  if(cur>.15&&$('o2').textContent.startsWith('Scroll')&&!$('o2').classList.contains('gone'))$('o2').classList.add('gone');
+  requestAnimationFrame(loop);
+}
+addEventListener('scroll',()=>{tgt=scrollY/FL;if(scrollY>8)open()},{passive:true});
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const s=matchMedia('(min-width:900px) and (min-aspect-ratio:11/10)').matches;if(s!==spread||Math.abs(innerHeight*(spread?.7:.55)-FL)>80)build()},250)});
+build();loop();setTimeout(open,2800);
+
+/* extra photos or videos added to the photos folder later join the end of the book */
 async function discover(){
   const j=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;return r.json()};
   const ho=location.hostname,sg=location.pathname.split('/')[1];
@@ -146,33 +205,32 @@ async function discover(){
   return[];
 }
 discover().then(list=>{
+  if(opened)return;
   const known=new Set(S.flatMap(p=>p.items.map(x=>x[0])));
   const extra=list.filter(f=>isM(f)&&!isP(f)&&!known.has(f)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
-  if(extra.length)addPart({msg:'And so many more moments',items:extra.map((f,i)=>[f,GEN[i%GEN.length]])});
+  if(extra.length){parts=S.concat([{msg:'And so many more moments',items:extra.map((f,i)=>[f,GEN[i%GEN.length],1200,900])}]);build()}
 });
 
 /* lightbox with download */
-const els=()=>[...document.querySelectorAll('.pol')];let cur=0;
+let li=0;
 function show(k){
-  const L=els();if(!L.length)return;cur=(k+L.length)%L.length;
-  const d=ALL[L[cur].dataset.i],u=mu(d.f),st=$('lst');
+  li=(k+ALL.length)%ALL.length;const d=ALL[li],u=mu(d.f),st=$('lst');
   if(d.v)st.innerHTML=PV?`<div><img src="${mu(base(d.f)+'-poster.jpg')}" alt=""><p class="vn">Videos play on the live site</p></div>`:`<video src="${u}" controls autoplay playsinline></video>`;
   else st.innerHTML=`<img src="${u}" alt="">`;
   $('lcap').textContent=d.cap;const a=$('ldl');a.href=u;a.download=d.f;a.style.display=d.v&&PV?'none':'';
   $('lb').classList.add('o');
 }
 const close=()=>{$('lb').classList.remove('o');$('lst').innerHTML=''};
-document.addEventListener('click',e=>{const p=e.target.closest('.pol');if(p)show(els().indexOf(p))});
-$('lx').onclick=close;$('lp').onclick=()=>show(cur-1);$('ln').onclick=()=>show(cur+1);
+document.addEventListener('click',e=>{const p=e.target.closest('.pol');if(p)show(+p.dataset.i);if(e.target.id==='dall'&&!PV)dall()});
+$('lx').onclick=close;$('lp').onclick=()=>show(li-1);$('ln').onclick=()=>show(li+1);
 $('lb').onclick=e=>{if(e.target===$('lb')||e.target===$('lst'))close()};
-addEventListener('keydown',e=>{if(!$('lb').classList.contains('o'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
-if(PV)$('dall').style.display='none';
-$('dall').onclick=async()=>{for(const d of ALL){const a=document.createElement('a');a.href=mu(d.f);a.download=d.f;document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,700))}};
+addEventListener('keydown',e=>{if(!$('lb').classList.contains('o'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});
+async function dall(){for(const d of ALL){const a=document.createElement('a');a.href=mu(d.f);a.download=d.f;document.body.appendChild(a);a.click();a.remove();await new Promise(r=>setTimeout(r,700))}}
 
 /* gold snow */
 const c=$('sn'),x=c.getContext('2d');let w,h;const P=[];
 function rs(){w=c.width=innerWidth;h=c.height=innerHeight}rs();addEventListener('resize',rs);
-for(let i=0;i<60;i++)P.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.4,v:Math.random()*.5+.2,d:Math.random()*6});
+for(let i=0;i<55;i++)P.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.4,v:Math.random()*.5+.2,d:Math.random()*6});
 (function f(){x.clearRect(0,0,w,h);for(const p of P){p.y+=p.v;p.x+=Math.sin(p.d+=.01)*.3;if(p.y>h){p.y=-5;p.x=Math.random()*w}x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='rgba(243,224,162,'+(.25+p.r/4)+')';x.fill()}requestAnimationFrame(f)})();
 </script>
 </body>
